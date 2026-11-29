@@ -22,13 +22,17 @@ Non-technical users don't need Node or a terminal — download a ready-to-run ap
 Latest release: **v2.2.0** (or browse [all releases](https://github.com/zmobariz/bulk-uploader-for-figshare/releases) for newer):
 
 - **Windows** — [portable .exe](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-portable-win.exe) (double-click, nothing to install) or [per-user installer](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-setup-win.exe) (no admin).
-- **macOS** — [.dmg](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-mac.dmg).
+- **macOS (Apple Silicon, M1 or later)** — [.dmg](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-mac.dmg). Intel Macs aren't supported by the desktop build yet; use the [web app](#quick-start-web-app).
 - **Linux** — [.AppImage](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-linux.AppImage) (`chmod +x`, then run).
 
+Not sure which to pick? The **[User guide](docs/USER-GUIDE.md#1-get-the-app)** has a one-line-per-computer table.
+
 The app isn't code-signed (signing costs money), so the first launch shows a security prompt:
-on Windows click **More info → Run anyway**, on macOS right-click → **Open**. **No administrator
-rights are required.** It's fully self-contained — the only network connection it makes is to the
-Figshare API. New to it? See the **[User guide](docs/USER-GUIDE.md)**. Deploying on managed/secure
+on Windows click **More info → Run anyway**; on macOS open it once, then **System Settings →
+Privacy & Security → Open Anyway** (older macOS: right-click → **Open**). **No administrator
+rights are required.** It's self-contained: it talks to the Figshare API and, optionally, checks
+GitHub for updates (`NO_UPDATE_CHECK=1` turns that off). The Windows installer and Linux AppImage
+update themselves after you click **Restart to update**. New to it? See the **[User guide](docs/USER-GUIDE.md)**. Deploying on managed/secure
 machines? See **[Deployment & security](docs/DEPLOYMENT-AND-SECURITY.md)**.
 
 ## Security & assurance

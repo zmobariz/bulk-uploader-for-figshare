@@ -3,13 +3,48 @@
 A 2-minute walkthrough. No coding, no admin rights.
 
 ## 1. Get the app
-Download from the [Releases page](https://github.com/zmobariz/bulk-uploader-for-figshare/releases):
-- **Windows** — the `...portable-win.exe` (just double-click) or the `...setup-win.exe` per-user installer.
-- **macOS** — the `...mac.dmg`.
-- **Linux** — the `...linux.AppImage` (`chmod +x` then run).
+Current version: **2.2.0**. Pick the one file that matches your computer and click to download it.
 
-First launch shows a security prompt because the app isn't code-signed. On Windows click
-**More info → Run anyway**; on macOS right-click the app → **Open**. No administrator rights are needed.
+| Your computer | Download | What it is |
+| --- | --- | --- |
+| **Windows** (most people) | [Installer](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-setup-win.exe) | Installs for you only (no admin rights), adds a Start-menu shortcut and **updates itself**. |
+| Windows, can't install software | [Portable app](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-portable-win.exe) | One file you just double-click. Nothing is installed; you download new versions yourself. |
+| **Mac** with Apple Silicon (M1 or later) | [Mac app (.dmg)](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-mac.dmg) | Open it and drag the app into **Applications**. |
+| **Linux** | [AppImage](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/download/v2.2.0/BulkUploaderForFigshare-2.2.0-linux.AppImage) | One file; make it executable (`chmod +x`) and run it. Updates itself. |
+
+Not sure which Mac you have? Apple menu → **About This Mac**: if it says *Chip: Apple M…*, use the
+download above. Intel Macs (*Processor: Intel…*) aren't supported by the desktop app yet; use the
+web version instead (see the [README](../README.md#quick-start-web-app)) or ask your IT team.
+
+Older versions are on the [Releases page](https://github.com/zmobariz/bulk-uploader-for-figshare/releases).
+
+### First launch: the security warning is expected
+The app is free and isn't code-signed (that needs a paid certificate), so your computer will warn
+you the first time. This happens once. You don't need administrator rights.
+
+- **Windows:** if you see *"Windows protected your PC"*, click **More info**, then **Run anyway**.
+  If your browser says the download "isn't commonly downloaded", choose **Keep**.
+- **Mac:** open the app once. When macOS says it can't be opened, click **Done**, go to
+  **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, then confirm.
+  (On older macOS versions you can instead right-click the app → **Open** → **Open**.)
+- **Linux:** right-click the file → **Properties → Permissions → Allow executing**, or run
+  `chmod +x BulkUploaderForFigshare-2.2.0-linux.AppImage`, then double-click it.
+
+Work computer blocks it? Send your IT team the
+[Deployment & security notes](DEPLOYMENT-AND-SECURITY.md); they can approve the file by its checksum.
+
+### Updating
+- **Windows installer and Linux:** the app downloads new versions in the background and shows a
+  **Restart to update** button. Nothing installs until you click it.
+- **Windows portable and Mac:** the app shows a banner when a new version is out. Download the new
+  file from the [Releases page](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/latest)
+  and replace the old one.
+
+### Optional: check your download is genuine
+Each release lists a SHA-256 fingerprint for every file in `SHA256SUMS.txt` on the
+[Releases page](https://github.com/zmobariz/bulk-uploader-for-figshare/releases). On Windows,
+open PowerShell in your Downloads folder and run `Get-FileHash .\<file name>`; on Mac or Linux,
+run `shasum -a 256 <file name>`. The result should match the line for that file.
 
 ## 2. Connect
 In Figshare: **Account settings → Applications → Personal tokens → Create**. Copy the token,
