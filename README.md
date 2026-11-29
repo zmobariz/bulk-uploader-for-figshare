@@ -35,6 +35,11 @@ GitHub for updates (`NO_UPDATE_CHECK=1` turns that off). The Windows installer a
 update themselves after you click **Restart to update**. New to it? See the **[User guide](docs/USER-GUIDE.md)**. Deploying on managed/secure
 machines? See **[Deployment & security](docs/DEPLOYMENT-AND-SECURITY.md)**.
 
+### Code signing policy
+Windows builds are being moved to free code signing provided by [SignPath.io](https://signpath.io),
+certificate by [SignPath Foundation](https://signpath.org) (application pending). Roles, scope and
+privacy: **[Code signing policy](CODE_SIGNING_POLICY.md)**.
+
 ## Security & assurance
 
 Designed to run locally with a small, auditable trust boundary:
@@ -47,6 +52,7 @@ Designed to run locally with a small, auditable trust boundary:
 - Figshare API requests are allow-listed to Figshare hosts; private/loopback destinations are rejected.
 - Strict Content-Security-Policy; the local server refuses unexpected `Host` headers and cross-origin requests; the desktop renderer is sandboxed with no Node.js access.
 - Release binaries ship with **SHA-256 checksums** (signed with Sigstore cosign), built in CI from tagged source. Each release has a [change record](docs/CHANGE-CONTROL.md).
+- Signing scope, team roles and privacy are set out in the [Code signing policy](CODE_SIGNING_POLICY.md).
 - Dependencies and code are scanned automatically (Dependabot + CodeQL); report issues privately via [GitHub Security Advisories](https://github.com/zmobariz/bulk-uploader-for-figshare/security/advisories/new).
 
 This is **not** a guarantee that the software is free of vulnerabilities. It means the project is open source, auditable, locally run, token-minimising, telemetry-free, hash-verifiable, and continuously scanned. Full detail: **[Assurance statement](ASSURANCE.md)** &middot; **[Deployment & security notes](docs/DEPLOYMENT-AND-SECURITY.md)**.
