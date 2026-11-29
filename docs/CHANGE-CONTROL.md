@@ -30,7 +30,7 @@ change), **Normal** (anything that changes behaviour, security posture or the pl
 | Version | 2.1.3 → **2.2.0** |
 | Requested / approved by | Repository owner (zmobariz), 23 Nov 2026 |
 | Pull requests | #59 (Dependabot alert fixes, merged), #60 (this release) |
-| Status | Approved; implemented on merge of #60 and tag `v2.2.0` |
+| Status | **Implemented** 29 Nov 2026: #60 merged 23 Nov, tag `v2.2.0` pushed and released 29 Nov 2026 |
 
 ### Reason
 - 34 open Dependabot alerts (1 critical, 15 high) across Electron, undici, multer, body-parser,
@@ -164,11 +164,24 @@ change), **Normal** (anything that changes behaviour, security posture or the pl
   temporary measure, without rolling back. One behind a proxy can set `TRUST_PROXY=1`.
 
 ### Post-implementation checks
-- [ ] The release workflow for `v2.2.0` succeeded on all three OSes.
-- [ ] The release has the Windows portable and installer, the macOS `.dmg`, the Linux AppImage,
-      `latest*.yml`, `SHA256SUMS.txt` and `SHA256SUMS.txt.sigstore.json`.
-- [ ] `cosign verify-blob --bundle …` (see ASSURANCE.md) verifies `SHA256SUMS.txt`.
-- [ ] Dependabot shows 0 open alerts and code scanning shows no new alerts.
+Completed 29 Nov 2026.
+
+- [x] The release workflow for `v2.2.0` succeeded on all three OSes
+      ([run 46273037083](https://github.com/zmobariz/bulk-uploader-for-figshare/actions/runs/46273037083):
+      Linux, Windows and macOS builds and the release job all passed).
+- [x] The [v2.2.0 release](https://github.com/zmobariz/bulk-uploader-for-figshare/releases/tag/v2.2.0)
+      is published as *Latest* with the Windows portable and installer, the macOS `.dmg`, the Linux
+      AppImage, `latest*.yml`, `SHA256SUMS.txt` and `SHA256SUMS.txt.sigstore.json`. The README's
+      direct download links all resolve.
+- [x] The Sigstore bundle verifies `SHA256SUMS.txt` against the identity
+      `https://github.com/zmobariz/bulk-uploader-for-figshare/.github/workflows/release.yml@refs/tags/v2.2.0`
+      (checked with `sigstore-python`, the same verification as `cosign verify-blob --bundle`).
+- [x] Dependabot shows 0 open alerts and code scanning shows 0 open alerts.
+- [x] No superseded Dependabot PRs were left open (Implementation step 3).
+
+**Found after release:** the macOS `.dmg` is built for Apple Silicon (arm64) only, so it does not run
+on Intel Macs. This was already true before v2.2.0. README and the user guide now say so; an x64 or
+universal macOS build is a candidate follow-up.
 
 ---
 
