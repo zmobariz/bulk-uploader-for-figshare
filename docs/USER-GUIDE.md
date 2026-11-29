@@ -24,6 +24,11 @@ you the first time. This happens once. You don't need administrator rights.
 
 - **Windows:** if you see *"Windows protected your PC"*, click **More info**, then **Run anyway**.
   If your browser says the download "isn't commonly downloaded", choose **Keep**.
+  **If it says "Smart App Control blocked an app that may be unsafe"** there is no *Run anyway*
+  button: Smart App Control blocks every app that isn't code-signed, with no per-app exception.
+  Don't switch Smart App Control off just for this app (on some Windows versions it can't easily
+  be switched back on). Use the [web version](../README.md#quick-start-web-app) instead, or ask
+  your IT team. A code-signed Windows build is planned.
 - **Mac:** open the app once. When macOS says it can't be opened, click **Done**, go to
   **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, then confirm.
   (On older macOS versions you can instead right-click the app → **Open** → **Open**.)
