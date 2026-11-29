@@ -28,7 +28,7 @@ Latest release: **v2.2.0** (or browse [all releases](https://github.com/zmobariz
 Not sure which to pick? The **[User guide](docs/USER-GUIDE.md#1-get-the-app)** has a one-line-per-computer table.
 
 The app isn't code-signed (signing costs money), so the first launch shows a security prompt:
-on Windows click **More info → Run anyway**; on macOS open it once, then **System Settings →
+on Windows click **More info → Run anyway** (PCs with **Smart App Control** switched on block unsigned apps outright; see the [User guide](docs/USER-GUIDE.md#first-launch-the-security-warning-is-expected)); on macOS open it once, then **System Settings →
 Privacy & Security → Open Anyway** (older macOS: right-click → **Open**). **No administrator
 rights are required.** It's self-contained: it talks to the Figshare API and, optionally, checks
 GitHub for updates (`NO_UPDATE_CHECK=1` turns that off). The Windows installer and Linux AppImage
